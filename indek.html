@@ -1,0 +1,562 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>E-Book Plagiarisme - Beben Badruzaman</title>
+
+<!-- Bootstrap 5 -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<style>
+:root {
+  --navy: #102b50;
+  --gold: #d9ad55;
+  --cream: #fffdf7;
+}
+
+body {
+  margin: 0;
+  background: linear-gradient(135deg,#07172d,#183b63);
+  font-family: Georgia, serif;
+  min-height: 100vh;
+}
+
+.header {
+  text-align: center;
+  color: white;
+  padding: 30px 15px 15px;
+  font-family: Arial, sans-serif;
+}
+
+.header h1 {
+  color: var(--gold);
+  font-weight: 800;
+  letter-spacing: 1px;
+}
+
+.book-container {
+  perspective: 2000px;
+  max-width: 900px;
+  height: 590px;
+  margin: 20px auto;
+  padding: 0 15px;
+}
+
+.book {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+}
+
+.page {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  background: var(--cream);
+  padding: 55px 65px;
+  border-radius: 5px 12px 12px 5px;
+  box-shadow: 0 8px 25px rgba(0,0,0,.3);
+  transform-origin: left center;
+  transform-style: preserve-3d;
+  transition: transform 1s ease;
+  backface-visibility: hidden;
+  overflow-y: auto;
+}
+
+.page.flipped {
+  transform: rotateY(-180deg);
+}
+
+.page h2 {
+  color: var(--navy);
+  font-size: 28px;
+  font-weight: bold;
+  border-bottom: 3px solid var(--gold);
+  padding-bottom: 12px;
+  margin-bottom: 25px;
+}
+
+.page h3 {
+  color: #a47726;
+  font-size: 19px;
+  margin-top: 20px;
+}
+
+.page p, .page li {
+  font-size: 15px;
+  line-height: 1.8;
+  color: #333;
+  text-align: justify;
+}
+
+.page-number {
+  position: absolute;
+  bottom: 18px;
+  right: 30px;
+  color: #888;
+  font-size: 13px;
+}
+
+.cover {
+  background: linear-gradient(145deg,#071a35,#174575);
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.cover h1 {
+  font-size: clamp(35px,6vw,58px);
+  color: var(--gold);
+  font-weight: 900;
+}
+
+.cover h3 {
+  color: white;
+  line-height: 1.5;
+}
+
+.cover .ornament {
+  border: 2px solid var(--gold);
+  padding: 35px 20px;
+  width: 100%;
+}
+
+.cover .author {
+  color: var(--gold);
+  font-size: 20px;
+  margin-top: 35px;
+  font-weight: bold;
+}
+
+.highlight {
+  background: #f4ecd9;
+  border-left: 4px solid var(--gold);
+  padding: 15px;
+  margin: 18px 0;
+  font-style: italic;
+}
+
+.controls {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 18px;
+  padding: 20px;
+  font-family: Arial, sans-serif;
+}
+
+.btn-book {
+  background: var(--gold);
+  border: none;
+  color: #102b50;
+  padding: 11px 25px;
+  font-weight: bold;
+  border-radius: 25px;
+}
+
+.btn-book:hover {
+  background: white;
+}
+
+#counter {
+  color: white;
+  font-weight: bold;
+}
+
+.site-footer {
+  text-align: center;
+  color: white;
+  font-family: Arial, sans-serif;
+  padding: 20px 10px 35px;
+}
+
+.site-footer a {
+  color: var(--gold);
+  text-decoration: none;
+  font-weight: bold;
+}
+
+.site-footer a:hover {
+  text-decoration: underline;
+}
+
+@media(max-width:600px) {
+  .book-container {
+    height: 680px;
+    padding: 0 10px;
+  }
+
+  .page {
+    padding: 30px 22px 55px;
+  }
+
+  .page h2 {
+    font-size: 23px;
+  }
+
+  .page p, .page li {
+    font-size: 13px;
+  }
+
+  .controls {
+    gap: 8px;
+  }
+
+  .btn-book {
+    padding: 9px 15px;
+    font-size: 13px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header class="header">
+  <h1>E-BOOK DIGITAL</h1>
+  <p>Literasi Digital dan Etika Akademik</p>
+</header>
+
+<div class="book-container">
+<div class="book" id="book">
+
+<!-- COVER -->
+<section class="page cover">
+  <div class="ornament">
+    <p style="color:#d9ad55;letter-spacing:4px">
+      BUKU EDUKASI DIGITAL
+    </p>
+    <h1>PLAGIARISME<br>DI ERA DIGITAL</h1>
+    <h3>Memahami, Mencegah, dan Mengatasi Plagiarisme dalam Penulisan Buku, Jurnal, dan Karya Ilmiah</h3>
+    <div class="author">
+      BEBEN BADRUZAMAN
+    </div>
+    <p style="text-align:center;color:#ddd">
+      2026
+    </p>
+  </div>
+</section>
+
+<!-- HALAMAN 1 -->
+<section class="page">
+  <h2>IDENTITAS BUKU</h2>
+  <p><b>Judul:</b> Plagiarisme di Era Digital</p>
+  <p><b>Subjudul:</b> Memahami, Mencegah, dan Mengatasi Plagiarisme dalam Penulisan Buku, Jurnal, dan Karya Ilmiah.</p>
+  <p><b>Penulis:</b> Beben Badruzaman</p>
+  <p><b>Kategori:</b> Pendidikan dan Literasi Digital</p>
+  <p><b>Jenis:</b> E-Book Edukasi</p>
+  <p><b>Tahun:</b> 2026</p>
+
+  <h2 class="mt-4">KATA PENGANTAR</h2>
+  <p>
+  Puji syukur ke hadirat Tuhan Yang Maha Esa atas segala rahmat
+  dan karunia-Nya sehingga e-book berjudul Plagiarisme di Era
+  Digital ini dapat disusun.
+  </p>
+  <p>
+  Perkembangan teknologi informasi dan kecerdasan buatan telah
+  memberikan kemudahan dalam memperoleh informasi dan
+  menghasilkan karya digital. Namun, kemudahan tersebut juga
+  menghadirkan tantangan, salah satunya plagiarisme.
+  </p>
+  <p>
+  Buku ini disusun untuk memberikan pemahaman tentang kejujuran
+  akademik, etika penulisan, dan penggunaan AI secara bertanggung
+  jawab.
+  </p>
+  <p><b>Penulis,<br>Beben Badruzaman</b></p>
+  <span class="page-number">01</span>
+</section>
+
+<!-- HALAMAN 2 -->
+<section class="page">
+  <h2>BAB 1. MENGENAL PLAGIARISME</h2>
+  <p>
+  Perkembangan teknologi digital memberikan banyak kemudahan
+  bagi manusia dalam memperoleh dan menyebarkan informasi.
+  Melalui internet, seseorang dapat menemukan berbagai artikel,
+  buku elektronik, dan jurnal ilmiah dengan cepat.
+  </p>
+
+  <p>
+  Plagiarisme merupakan tindakan mengambil atau menggunakan
+  ide, gagasan, tulisan, maupun karya orang lain tanpa memberikan
+  pengakuan atau mencantumkan sumber yang semestinya sehingga
+  seolah-olah karya tersebut merupakan hasil pemikiran sendiri.
+  </p>
+
+  <h3>Mengapa Plagiarisme Harus Dihindari?</h3>
+  <p>
+  Plagiarisme dapat merugikan penulis asli, mengurangi kualitas
+  pendidikan, merusak reputasi akademik, dan menghambat
+  kemampuan seseorang dalam mengembangkan pemikiran sendiri.
+  </p>
+
+  <div class="highlight">
+    Kejujuran merupakan dasar utama dalam menghasilkan karya
+    yang berkualitas dan dapat dipertanggungjawabkan.
+  </div>
+
+  <p>
+  Mahasiswa perlu memahami bahwa menggunakan sumber dari
+  internet diperbolehkan selama dilakukan dengan cara yang benar
+  dan mencantumkan referensi.
+  </p>
+  <span class="page-number">02</span>
+</section>
+
+<!-- HALAMAN 3 -->
+<section class="page">
+  <h2>BAB 2. JENIS-JENIS PLAGIARISME</h2>
+
+  <h3>1. Plagiarisme Langsung</h3>
+  <p>Mengambil tulisan orang lain secara langsung tanpa tanda kutip dan tanpa mencantumkan sumber aslinya.</p>
+
+  <h3>2. Plagiarisme Parafrasa</h3>
+  <p>Mengubah beberapa kata atau susunan kalimat dari tulisan orang lain tanpa mencantumkan sumber gagasannya.</p>
+
+  <h3>3. Plagiarisme Mosaik</h3>
+  <p>Menggabungkan beberapa bagian tulisan dari berbagai sumber tanpa memberikan pengakuan yang sesuai.</p>
+
+  <h3>4. Plagiarisme Sumber</h3>
+  <p>Menggunakan informasi atau kutipan tanpa mencantumkan referensi yang sebenarnya.</p>
+
+  <h3>5. Penggunaan Ulang Karya Sendiri</h3>
+  <p>Menggunakan kembali karya yang pernah dipublikasikan tanpa pengungkapan atau izin yang diperlukan berdasarkan ketentuan penerbitan.</p>
+
+  <div class="highlight">
+    Kemiripan tulisan tidak selalu berarti plagiarisme.
+    Penilaian harus memperhatikan konteks, sumber, dan cara
+    penggunaan informasi.
+  </div>
+  <span class="page-number">03</span>
+</section>
+
+<!-- HALAMAN 4 -->
+<section class="page">
+  <h2>BAB 3. PLAGIARISME DAN AI</h2>
+
+  <p>
+  Artificial Intelligence (AI) telah mengubah cara manusia
+  mencari informasi, menyusun tulisan, dan menghasilkan
+  berbagai karya digital.
+  </p>
+
+  <h3>Manfaat AI dalam Penulisan</h3>
+  <ul>
+    <li>Mengembangkan ide dan inspirasi.</li>
+    <li>Menyusun kerangka buku dan artikel.</li>
+    <li>Memperbaiki tata bahasa.</li>
+    <li>Membantu memahami materi.</li>
+    <li>Memberikan saran struktur tulisan.</li>
+  </ul>
+
+  <h3>Etika Penggunaan AI</h3>
+  <p>
+  AI bukan pengganti kemampuan berpikir manusia. Pengguna
+  tetap bertanggung jawab terhadap seluruh isi karya.
+  </p>
+
+  <ul>
+    <li>Periksa kebenaran informasi.</li>
+    <li>Gunakan referensi terpercaya.</li>
+    <li>Jangan mengarang hasil penelitian.</li>
+    <li>Ungkapkan penggunaan AI jika diwajibkan.</li>
+    <li>Jaga data pribadi dan informasi rahasia.</li>
+  </ul>
+
+  <div class="highlight">
+    Gunakan AI sebagai alat bantu untuk belajar dan berkarya,
+    bukan sebagai jalan pintas untuk mengabaikan kejujuran.
+  </div>
+  <span class="page-number">04</span>
+</section>
+
+<!-- HALAMAN 5 -->
+<section class="page">
+  <h2>BAB 4. MENCEGAH PLAGIARISME</h2>
+
+  <h3>1. Menggunakan Referensi yang Jelas</h3>
+  <p>Setiap gagasan yang berasal dari karya orang lain harus diberikan pengakuan melalui sitasi.</p>
+
+  <h3>2. Memahami Teknik Parafrasa</h3>
+  <p>Menyampaikan kembali gagasan menggunakan susunan kalimat sendiri tanpa mengubah makna. Sumber tetap dicantumkan.</p>
+
+  <h3>3. Menggunakan Kutipan</h3>
+  <p>Gunakan tanda kutip untuk kalimat yang diambil secara langsung dan cantumkan sumbernya.</p>
+
+  <h3>4. Membuat Daftar Pustaka</h3>
+  <p>Pastikan semua referensi sesuai dengan sumber aslinya.</p>
+
+  <h3>5. Memeriksa Kemiripan Tulisan</h3>
+  <p>Beberapa aplikasi yang dapat membantu antara lain Turnitin dan iThenticate. Laporan kemiripan tetap harus diperiksa berdasarkan konteks.</p>
+
+  <h3>6. Mengembangkan Pemikiran Sendiri</h3>
+  <p>Biasakan membaca, menganalisis, dan mengembangkan gagasan berdasarkan pengetahuan serta referensi yang relevan.</p>
+
+  <h3>7. Memeriksa Informasi AI</h3>
+  <p>Periksa kembali judul artikel, nama penulis, tahun terbit, dan DOI melalui sumber aslinya.</p>
+  <span class="page-number">05</span>
+</section>
+
+<!-- HALAMAN 6 -->
+<section class="page">
+  <h2>BAB 5. DAMPAK DAN KESIMPULAN</h2>
+
+  <h3>Dampak Plagiarisme</h3>
+  <p><b>Akademik:</b> Mengurangi kepercayaan terhadap kualitas tugas dan karya ilmiah.</p>
+  <p><b>Profesional:</b> Merusak reputasi penulis dan peneliti.</p>
+  <p><b>Hukum:</b> Dapat menimbulkan persoalan hukum apabila melanggar ketentuan hak cipta.</p>
+  <p><b>Sosial:</b> Menurunkan kepercayaan masyarakat terhadap dunia pendidikan.</p>
+
+  <h3>Kesimpulan</h3>
+  <p>
+  Plagiarisme merupakan salah satu tantangan dalam dunia
+  pendidikan dan penerbitan di era digital.
+  </p>
+  <p>
+  Menghindari plagiarisme bukan hanya tentang memenuhi aturan
+  akademik, tetapi juga tentang menghargai hasil pemikiran dan
+  karya orang lain.
+  </p>
+  <p>
+  AI dapat membantu proses penulisan buku dan jurnal. Namun,
+  tanggung jawab terhadap kebenaran informasi, keaslian karya,
+  dan pencantuman referensi tetap berada pada penulis.
+  </p>
+
+  <div class="highlight">
+    "Menulis bukan sekadar menyusun kata-kata, tetapi merupakan
+    proses mengembangkan pemikiran, pengetahuan, dan kejujuran
+    intelektual."
+  </div>
+  <span class="page-number">06</span>
+</section>
+
+<!-- HALAMAN 7 -->
+<section class="page">
+  <h2>REFERENSI</h2>
+
+  <p>1. World Intellectual Property Organization (WIPO). Informasi mengenai hak cipta dan kekayaan intelektual.</p>
+  <p>https://www.wipo.int/</p>
+
+  <p>2. Committee on Publication Ethics (COPE). Pedoman etika publikasi ilmiah.</p>
+  <p>https://publicationethics.org/</p>
+
+  <p>3. UNESCO. Panduan kecerdasan buatan dalam pendidikan dan penelitian.</p>
+  <p>https://www.unesco.org/</p>
+
+  <p>4. Turnitin. Informasi mengenai pemeriksaan kemiripan tulisan.</p>
+  <p>https://www.turnitin.com/</p>
+
+  <h2 class="mt-4">PROFIL PENULIS</h2>
+  <h3>BEBEN BADRUZAMAN</h3>
+  <p>
+  Beben Badruzaman merupakan mahasiswa Program Studi Bisnis
+  Digital yang memiliki ketertarikan terhadap perkembangan
+  teknologi informasi, literasi digital, dan pemanfaatan
+  kecerdasan buatan (AI) dalam dunia pendidikan dan bisnis.
+  </p>
+  <p>
+  Melalui e-book ini, penulis ingin memberikan pemahaman kepada
+  mahasiswa dan masyarakat mengenai pentingnya kejujuran
+  akademik, penghargaan terhadap karya intelektual, serta
+  penggunaan teknologi digital secara bijaksana.
+  </p>
+  <span class="page-number">07</span>
+</section>
+
+<!-- BACK COVER -->
+<section class="page cover">
+  <div class="ornament">
+    <h1 style="font-size:36px">BERKARYA DENGAN JUJUR</h1>
+    <p style="color:white;text-align:center">
+      Bangun pengetahuan, hargai karya orang lain,
+      dan gunakan teknologi secara bertanggung jawab.
+    </p>
+    <hr style="border-color:#d9ad55">
+    <h3>BE B E N BADRUZAMAN</h3>
+    <p style="color:#d9ad55">Literasi Digital • Pendidikan • AI</p>
+  </div>
+</section>
+
+</div>
+</div>
+
+<!-- NAVIGASI -->
+<div class="controls">
+  <button class="btn btn-book" onclick="previousPage()">
+    &#10094; Sebelumnya
+  </button>
+
+  <span id="counter">Halaman 1 / 9</span>
+
+  <button class="btn btn-book" onclick="nextPage()">
+    Berikutnya &#10095;
+  </button>
+</div>
+
+<!-- FOOTER -->
+<footer class="site-footer">
+  <p>
+    &copy; 2026 <b>Beben Badruzaman</b>
+  </p>
+  <p>
+    Literasi Digital dan Kecerdasan Buatan
+  </p>
+  <a href="https://www.blogger.com/blog/posts/8389400987194572892?hl=id&tab=jj"
+     target="_blank" rel="noopener noreferrer">
+     Kunjungi Blog Beben Badruzaman
+  </a>
+</footer>
+
+<script>
+const pages = document.querySelectorAll(".page");
+let currentPage = 0;
+const totalPages = pages.length;
+
+function updateBook() {
+  pages.forEach((page, index) => {
+    page.classList.toggle("flipped", index < currentPage);
+
+    if (index < currentPage) {
+      page.style.zIndex = index + 1;
+    } else {
+      page.style.zIndex = totalPages - index;
+    }
+  });
+
+  document.getElementById("counter").textContent =
+    "Halaman " + (currentPage + 1) + " / " + totalPages;
+}
+
+function nextPage() {
+  if (currentPage < totalPages - 1) {
+    currentPage++;
+    updateBook();
+  }
+}
+
+function previousPage() {
+  if (currentPage > 0) {
+    currentPage--;
+    updateBook();
+  }
+}
+
+document.addEventListener("keydown", function(event) {
+  if (event.key === "ArrowRight") nextPage();
+  if (event.key === "ArrowLeft") previousPage();
+});
+
+updateBook();
+</script>
+
+</body>
+</html>
